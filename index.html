@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Ads B2B - Diagnostic Rentabilité</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/tusker-grotesk" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #00001d;
+      --purple: #6100ff;
+      --yellow: #ffc500;
+      --white:  #ffffff;
+      --bg:           #00001d;
+      --bg-card:      #07072a;
+      --bg-input:     #0d0d38;
+      --bg-deep:      #040420;
+      --border:       #1c1c45;
+      --border-input: #20205a;
+      --border-focus: #6100ff;
+      --text:         #ffffff;
+      --text-2:       #c0c0d8;
+      --text-muted:   #7070a0;
+      --green:     #22c55e;
+      --green-bg:  rgba(34,197,94,.07);
+      --green-b:   rgba(34,197,94,.2);
+      --orange:    #f97316;
+      --orange-bg: rgba(249,115,22,.07);
+      --orange-b:  rgba(249,115,22,.2);
+      --red:       #ef4444;
+      --red-bg:    rgba(239,68,68,.07);
+      --red-b:     rgba(239,68,68,.2);
+      --yellow-bg: rgba(255,197,0,.07);
+      --yellow-b:  rgba(255,197,0,.2);
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 48px 20px 100px;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    /* Headings use Tusker Grotesk */
+    h1, .v-title {
+      font-family: 'Tusker Grotesk', 'Montserrat', sans-serif;
+      font-weight: 600;
+    }
+
+    /* Wrap: wider so results breathe */
+    .wrap { max-width: 860px; margin: 0 auto; }
+
+    /* ── Header (always visible, centered) ── */
+    .header { margin-bottom: 40px; text-align: center; }
+
+    .b2b-notice {
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px; margin-bottom: 22px;
+    }
+
+    .b2b-badge {
+      font-size: 17px; font-weight: 800; letter-spacing: -0.02em;
+      background: var(--yellow); color: var(--black);
+      padding: 5px 11px; border-radius: 5px; flex-shrink: 0; line-height: 1;
+    }
+
+    .b2b-desc { font-size: 14px; color: var(--text-2); line-height: 1.5; text-align: left; }
+    .b2b-desc strong { color: var(--text); font-weight: 600; }
+
+    h1 { font-size: 32px; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 12px; }
+
+    .subtitle { font-size: 15px; color: var(--text-2); line-height: 1.65; margin-bottom: 20px; }
+
+    .objectives {
+      display: flex; flex-direction: column; gap: 8px;
+      max-width: 420px; margin: 0 auto; text-align: left;
+    }
+    .objective { display: flex; align-items: flex-start; gap: 10px; }
+
+    .obj-num {
+      width: 20px; height: 20px;
+      background: rgba(97,0,255,.12); border: 1px solid rgba(97,0,255,.3);
+      border-radius: 50%; font-size: 10px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--purple); flex-shrink: 0; margin-top: 2px;
+    }
+
+    .obj-text { font-size: 14px; color: var(--text-2); }
+
+    /* ── Form area (wizard, centered) ── */
+    .form-area { max-width: 580px; margin: 0 auto; }
+
+    /* ── Card ── */
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+    }
+
+    .card-title {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--white); margin-bottom: 22px;
+    }
+
+    /* ── Fields ── */
+    .field { margin-bottom: 18px; }
+    label { display: block; font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+
+    .label-sub {
+      font-size: 12px; font-weight: 400; color: var(--text-2);
+      display: block; margin-top: 2px;
+    }
+
+    .form-divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+    /* ── Select ── */
+    .select-wrap { position: relative; }
+
+    .select-wrap select {
+      width: 100%; appearance: none; -webkit-appearance: none;
+      background: var(--bg-input); border: 1px solid var(--border-input);
+      border-radius: 9px; padding: 10px 36px 10px 13px;
+      font-size: 14px; font-family: 'Montserrat', sans-serif;
+      color: var(--text); cursor: pointer; outline: none; transition: border-color 0.15s;
+    }
+
+    .select-wrap select:focus { border-color: var(--border-focus); }
+    .select-wrap select option { background: #0d0d38; color: var(--text); }
+    .sel-arrow { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--text-2); pointer-events: none; }
+
+    /* ── Toggle ── */
+    .toggle {
+      display: flex; background: var(--bg-input); border: 1px solid var(--border-input);
+      border-radius: 8px; padding: 3px; gap: 2px;
+    }
+
+    .tog-btn {
+      flex: 1; padding: 7px 8px; font-size: 12px; font-weight: 500;
+      font-family: 'Montserrat', sans-serif; color: var(--text-2); background: transparent;
+      border: none; border-radius: 6px; cursor: pointer; transition: all 0.15s; text-align: center;
+    }
+
+    .tog-btn.active { background: #14144a; color: var(--text); }
+    .tog-btn:hover:not(.active) { color: var(--white); }
+
+    /* ── Benchmark display ── */
+    .bm-display {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg-input); border: 1px solid var(--border-input);
+      border-radius: 9px; padding: 10px 14px; margin-top: 6px;
+    }
+
+    .bm-value { font-size: 15px; font-weight: 600; color: var(--text); letter-spacing: -0.02em; }
+    .bm-tag   { font-size: 10px; color: var(--text-muted); font-weight: 400; }
+
+    /* ── Input ── */
+    .input-wrap {
+      display: flex; align-items: center; background: var(--bg-input);
+      border: 1px solid var(--border-input); border-radius: 9px; overflow: hidden;
+      transition: border-color 0.15s; margin-top: 6px;
+    }
+
+    .input-wrap:focus-within { border-color: var(--border-focus); }
+
+    .input-wrap input {
+      flex: 1; background: transparent; border: none; outline: none;
+      padding: 10px 13px; font-size: 14px; font-family: 'Montserrat', sans-serif;
+      color: var(--text); min-width: 0;
+    }
+
+    .input-wrap input::placeholder { color: #2a2a60; }
+    .input-wrap input[type=number]::-webkit-inner-spin-button,
+    .input-wrap input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+    .unit { padding: 10px 13px 10px 0; font-size: 13px; color: var(--text-2); flex-shrink: 0; white-space: nowrap; }
+
+    .budget-block.dimmed { opacity: 0.28; pointer-events: none; }
+    .budget-hint { font-size: 12px; color: var(--text-muted); margin-top: 5px; display: none; }
+
+    /* ── Segmented control ── */
+    .seg-ctrl {
+      display: flex; background: var(--bg-input); border: 1px solid var(--border-input);
+      border-radius: 9px; padding: 3px; gap: 2px;
+    }
+
+    .seg {
+      flex: 1; padding: 9px 6px; font-size: 11px; font-weight: 600;
+      font-family: 'Montserrat', sans-serif; color: var(--text-2); background: transparent;
+      border: none; border-radius: 6px; cursor: pointer; transition: all 0.15s;
+      text-align: center; line-height: 1.4;
+    }
+
+    .seg.active { background: #14144a; color: var(--text); }
+    .seg:hover:not(.active) { color: var(--white); }
+    .seg-sub { display: block; font-size: 10px; font-weight: 400; opacity: 0.5; margin-top: 1px; }
+
+    /* ── Progress bar ── */
+    .steps-bar {
+      display: flex; align-items: flex-start; gap: 0; margin-bottom: 24px;
+    }
+
+    .step-node {
+      display: flex; flex-direction: column; align-items: center; gap: 5px; flex-shrink: 0;
+    }
+
+    .step-dot {
+      width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; transition: all 0.25s;
+    }
+
+    .step-dot.future { background: #14144a; color: var(--text-muted); border: 1px solid var(--border); }
+    .step-dot.active { background: var(--purple); color: var(--white); box-shadow: 0 0 0 4px rgba(97,0,255,.15); }
+    .step-dot.done   { background: rgba(97,0,255,.15); color: var(--purple); border: 1px solid rgba(97,0,255,.35); }
+
+    .step-label {
+      font-size: 10px; font-weight: 500; text-align: center;
+      white-space: nowrap; transition: color 0.25s;
+    }
+
+    .step-label.future { color: var(--text-muted); }
+    .step-label.active { color: var(--white); font-weight: 700; }
+    .step-label.done   { color: var(--purple); }
+
+    .step-conn {
+      flex: 1; height: 1px; background: var(--border);
+      margin: 15px 8px 0; /* vertically aligned to center of dot */
+      transition: background 0.3s;
+    }
+
+    .step-conn.done { background: var(--purple); }
+
+    /* ── Step panels ── */
+    .steps-wrap { overflow: hidden; }
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+
+    @keyframes slideRight { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideLeft  { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: translateX(0); } }
+
+    .step-panel.anim-right { animation: slideRight 0.22s ease; }
+    .step-panel.anim-left  { animation: slideLeft  0.22s ease; }
+
+    /* ── Step nav buttons ── */
+    .step-nav { display: flex; gap: 10px; margin-top: 14px; }
+    .step-nav .spacer { flex: 1; }
+
+    .btn-next, .btn-calc-step {
+      flex: 1; padding: 13px; background: var(--purple); color: var(--white);
+      font-size: 14px; font-weight: 700; font-family: 'Montserrat', sans-serif;
+      letter-spacing: -0.01em; border: none; border-radius: 9px;
+      cursor: pointer; transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn-next:hover, .btn-calc-step:hover { opacity: 0.88; }
+    .btn-next:active, .btn-calc-step:active { transform: scale(0.99); }
+
+    .btn-back {
+      padding: 13px 18px; background: transparent; color: var(--text-2);
+      font-size: 14px; font-weight: 500; font-family: 'Montserrat', sans-serif;
+      border: 1px solid var(--border); border-radius: 9px;
+      cursor: pointer; transition: all 0.15s; flex-shrink: 0;
+    }
+
+    .btn-back:hover { border-color: rgba(97,0,255,.4); color: var(--white); }
+
+    /* ── Compact summary bar ── */
+    .summary-bar {
+      display: none; align-items: center; gap: 12px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 11px; padding: 12px 16px; margin-bottom: 24px; flex-wrap: wrap;
+    }
+
+    .summary-text { font-size: 12px; color: var(--text-2); flex: 1; min-width: 0; line-height: 1.6; }
+
+    .btn-modify {
+      padding: 6px 14px; font-size: 12px; font-weight: 600;
+      font-family: 'Montserrat', sans-serif; background: transparent;
+      color: var(--purple); border: 1px solid rgba(97,0,255,.3);
+      border-radius: 7px; cursor: pointer; transition: all 0.15s; flex-shrink: 0;
+    }
+
+    .btn-modify:hover { background: rgba(97,0,255,.08); }
+
+    /* ── Loading state ── */
+    .r-loading {
+      display: none; flex-direction: column; align-items: center;
+      justify-content: center; height: 200px; gap: 14px;
+    }
+
+    .spinner {
+      width: 20px; height: 20px;
+      border: 2px solid rgba(97,0,255,.15); border-top-color: var(--purple);
+      border-radius: 50%; animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin  { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .loading-text { font-size: 13px; color: var(--text-2); animation: pulse 1.2s ease infinite; }
+
+    /* ── Results content ── */
+    .r-content { display: none; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .r-content.visible { animation: fadeUp 0.4s ease; }
+
+    .sec-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--white); margin-bottom: 10px;
+    }
+
+    /* Top metrics grid */
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    @media (max-width: 420px) { .metrics { grid-template-columns: 1fr; } }
+
+    .metric {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 11px; padding: 16px;
+    }
+
+    .m-label { font-size: 12px; color: var(--text-2); font-weight: 400; margin-bottom: 7px; line-height: 1.4; }
+    .m-val   { font-size: 24px; font-weight: 700; letter-spacing: -0.04em; color: var(--text); line-height: 1; }
+    .m-unit  { font-size: 13px; font-weight: 400; color: var(--text-2); letter-spacing: 0; margin-left: 2px; }
+
+    /* CAC comparison block */
+    .cac-block {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 11px; padding: 16px; margin-bottom: 8px;
+    }
+
+    .cac-title {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.07em;
+      text-transform: uppercase; color: var(--white); margin-bottom: 12px;
+    }
+
+    .cac-row { display: grid; grid-template-columns: 1fr 24px 1fr; gap: 6px; align-items: center; margin-bottom: 12px; }
+    @media (max-width: 380px) { .cac-row { grid-template-columns: 1fr; } .cac-vs { display: none; } }
+
+    .cac-card {
+      background: var(--bg-deep); border: 1px solid var(--border);
+      border-radius: 8px; padding: 13px;
+    }
+
+    .cac-card.projected { border-left: 3px solid var(--border); transition: border-left-color 0.3s; }
+    .cac-card.projected.good   { border-left-color: var(--green); }
+    .cac-card.projected.warn   { border-left-color: var(--orange); }
+    .cac-card.projected.danger { border-left-color: var(--red); }
+
+    .cac-type { font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 3px; }
+    /* Fixed contrast: was #3a3a6a, now --text-2 */
+    .cac-desc { font-size: 12px; color: var(--text-2); line-height: 1.4; margin-bottom: 7px; }
+    .cac-val  { font-size: 21px; font-weight: 700; letter-spacing: -0.03em; color: var(--text); }
+    .cac-unit { font-size: 13px; font-weight: 400; color: var(--text-2); margin-left: 1px; }
+    .cac-vs   { text-align: center; font-size: 10px; color: var(--text-muted); font-weight: 500; }
+
+    .bar-track { background: #0d0d38; border-radius: 3px; height: 3px; margin-bottom: 5px; overflow: hidden; }
+    .bar-fill  { height: 100%; border-radius: 3px; transition: width 0.5s ease, background 0.3s; }
+    .bar-label { font-size: 11px; font-weight: 500; }
+
+    /* Verdict */
+    .verdict { border-radius: 11px; padding: 18px; margin-bottom: 8px; }
+    .verdict.green  { background: var(--green-bg);  border: 1px solid var(--green-b);  }
+    .verdict.orange { background: var(--orange-bg); border: 1px solid var(--orange-b); }
+    .verdict.red    { background: var(--red-bg);    border: 1px solid var(--red-b);    }
+
+    .v-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 3px 9px;
+      border-radius: 20px; margin-bottom: 9px;
+    }
+
+    .v-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+    .verdict.green  .v-badge { background: rgba(34,197,94,.12);  color: var(--green);  }
+    .verdict.orange .v-badge { background: rgba(249,115,22,.12); color: var(--orange); }
+    .verdict.red    .v-badge { background: rgba(239,68,68,.12);  color: var(--red);    }
+    .verdict.green  .v-badge::before { background: var(--green);  }
+    .verdict.orange .v-badge::before { background: var(--orange); }
+    .verdict.red    .v-badge::before { background: var(--red);    }
+
+    .v-title { font-size: 17px; letter-spacing: -0.01em; margin-bottom: 8px; }
+    .verdict.green  .v-title { color: var(--green);  }
+    .verdict.orange .v-title { color: var(--orange); }
+    .verdict.red    .v-title { color: var(--red);    }
+
+    .v-text { font-size: 14px; color: var(--text-2); line-height: 1.7; }
+
+    /* Budget warning */
+    .warning {
+      background: var(--yellow-bg); border: 1px solid var(--yellow-b);
+      border-radius: 11px; padding: 14px; margin-bottom: 8px; display: none;
+    }
+
+    .w-head { font-size: 12px; font-weight: 600; color: var(--yellow); display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+    .w-dot  { width: 5px; height: 5px; background: var(--yellow); border-radius: 50%; flex-shrink: 0; }
+    .w-text { font-size: 12px; color: var(--text-2); line-height: 1.6; }
+
+    /* Disclaimer + sources - Fixed contrast: was #252555 */
+    .disclaimer { font-size: 11px; color: var(--text-muted); text-align: right; margin-bottom: 3px; }
+    .sources    { font-size: 10px; color: #5a5a90; text-align: right; margin-bottom: 8px; }
+
+    /* Share button */
+    .share-block { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+
+    .btn-share {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 14px; font-size: 12px; font-weight: 500;
+      font-family: 'Montserrat', sans-serif; background: transparent;
+      color: var(--text-2); border: 1px solid var(--border); border-radius: 8px;
+      cursor: pointer; transition: all 0.15s;
+    }
+
+    .btn-share:hover { border-color: rgba(97,0,255,.5); color: var(--white); }
+    .share-confirm { font-size: 11px; color: var(--green); opacity: 0; transition: opacity 0.3s; }
+
+    /* CTA card */
+    .cta-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 11px; padding: 20px;
+    }
+
+    .cta-eyebrow {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--white); margin-bottom: 8px;
+    }
+
+    .cta-txt { font-size: 14px; color: var(--text-2); line-height: 1.7; margin-bottom: 16px; }
+    .cta-txt strong { color: var(--white); font-weight: 600; }
+
+    /* Author photo */
+    .cta-author {
+      display: flex; align-items: center; gap: 12px;
+      padding-top: 14px; margin-bottom: 16px; border-top: 1px solid var(--border);
+    }
+
+    .author-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(97,0,255,.4); flex-shrink: 0; }
+    .author-name { font-size: 13px; font-weight: 600; color: var(--white); }
+    .author-role { font-size: 11px; color: var(--text-2); margin-top: 2px; }
+
+    .cta-btns { display: flex; flex-direction: column; gap: 8px; }
+
+    .btn-cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: 'Montserrat', sans-serif; border-radius: 9px; cursor: pointer;
+      text-decoration: none; transition: all 0.15s; text-align: center; line-height: 1.3;
+    }
+
+    .btn-primary { padding: 14px 20px; font-size: 14px; font-weight: 700; background: var(--white); color: var(--black); border: 1px solid var(--white); }
+    .btn-primary:hover { background: #f0f0ff; border-color: #f0f0ff; }
+
+    .btn-secondary { padding: 10px 15px; font-size: 12px; font-weight: 500; background: transparent; color: var(--text-2); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: rgba(97,0,255,.4); color: var(--white); }
+
+    /* Footer */
+    footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); }
+
+    .footer-inner {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted);
+    }
+
+    .footer-sep  { color: #1a1a45; }
+    .footer-name { color: var(--text-2); font-weight: 600; }
+
+    .footer-linkedin {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 12px; font-size: 11px; font-weight: 600;
+      font-family: 'Montserrat', sans-serif; background: transparent;
+      color: var(--text-2); border: 1px solid var(--border); border-radius: 6px;
+      text-decoration: none; transition: all 0.15s;
+    }
+
+    .footer-linkedin:hover { border-color: rgba(97,0,255,.4); color: var(--white); }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- HEADER (always visible) -->
+  <div class="header">
+    <div class="b2b-notice">
+      <div class="b2b-badge">B2B</div>
+      <div class="b2b-desc">
+        <strong>Exclusivement réservé aux entreprises B2B</strong><br>
+        SaaS · Services · Consulting - Non adapté au B2C
+      </div>
+    </div>
+    <h1>Votre investissement Google Ads<br>est-il rentable ?</h1>
+    <p class="subtitle">Diagnostic en 30 secondes pour CMO, founders et Head of Growth.</p>
+    <div class="objectives">
+      <div class="objective">
+        <div class="obj-num">1</div>
+        <div class="obj-text">Calculer le budget minimum pour se lancer sur Google Ads</div>
+      </div>
+      <div class="objective">
+        <div class="obj-num">2</div>
+        <div class="obj-text">Évaluer si votre coût d'acquisition est soutenable</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM AREA (multistep wizard, centered) -->
+  <div class="form-area" id="form-area">
+
+    <!-- Progress bar -->
+    <div class="steps-bar">
+      <div class="step-node">
+        <div class="step-dot active" id="dot-1">1</div>
+        <div class="step-label active" id="lbl-1">Votre business</div>
+      </div>
+      <div class="step-conn" id="conn-1"></div>
+      <div class="step-node">
+        <div class="step-dot future" id="dot-2">2</div>
+        <div class="step-label future" id="lbl-2">Métriques Ads</div>
+      </div>
+      <div class="step-conn" id="conn-2"></div>
+      <div class="step-node">
+        <div class="step-dot future" id="dot-3">3</div>
+        <div class="step-label future" id="lbl-3">Stratégie</div>
+      </div>
+    </div>
+
+    <!-- Steps wrapper -->
+    <div class="steps-wrap">
+
+      <!-- STEP 1 -->
+      <div class="step-panel active" id="step-1">
+        <div class="card">
+          <div class="card-title">Étape 1 - Votre business</div>
+
+          <div class="field">
+            <label>Secteur</label>
+            <div class="select-wrap">
+              <select id="sector" onchange="onSectorChange()">
+                <option value="">Choisissez votre secteur...</option>
+                <option value="saas-b2b">SaaS B2B</option>
+                <option value="b2b-services">B2B Services</option>
+                <option value="fintech">Fintech</option>
+                <option value="tech-software">Tech / Software</option>
+                <option value="autre-b2b">Autre B2B</option>
+              </select>
+              <span class="sel-arrow">▾</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>
+              ACV - Revenu annuel par client
+              <span class="label-sub">Combien un client vous rapporte par an, en moyenne</span>
+            </label>
+            <div class="toggle">
+              <button class="tog-btn active" data-f="acv" data-m="benchmark" onclick="setMode('acv','benchmark')">Benchmark secteur</button>
+              <button class="tog-btn"        data-f="acv" data-m="user"      onclick="setMode('acv','user')">Ma valeur</button>
+            </div>
+            <div class="bm-display" id="acv-bm">
+              <span class="bm-value" id="acv-bm-val">20 000 €</span>
+              <span class="bm-tag">benchmark secteur</span>
+            </div>
+            <div class="input-wrap" id="acv-inp" style="display:none;">
+              <input type="number" id="acv" placeholder="Ex : 25 000" min="0">
+              <span class="unit">€ / an</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <div class="spacer"></div>
+          <button class="btn-next" onclick="goToStep(2,'forward')">Suivant →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-panel" id="step-2">
+        <div class="card">
+          <div class="card-title">Étape 2 - Métriques Google Ads</div>
+
+          <div class="field">
+            <label>
+              Budget Google Ads mensuel
+              <span class="label-sub">Investissement actuel ou envisagé, hors frais d'agence</span>
+            </label>
+            <div class="toggle">
+              <button class="tog-btn active" data-f="budget" data-m="defined"  onclick="setBudgetMode('defined')">J'ai un budget</button>
+              <button class="tog-btn"        data-f="budget" data-m="estimate" onclick="setBudgetMode('estimate')">Je n'ai pas encore de budget</button>
+            </div>
+            <div class="budget-block" id="budget-block" style="margin-top:6px;">
+              <div class="input-wrap" style="margin-top:0;">
+                <input type="number" id="budget" placeholder="Ex : 5 000" min="0">
+                <span class="unit">€ / mois</span>
+              </div>
+            </div>
+            <div class="budget-hint" id="budget-hint">
+              Le budget minimum recommandé sera calculé automatiquement
+            </div>
+          </div>
+
+          <div class="field">
+            <label>
+              CPL - Coût par lead
+              <span class="label-sub">Combien vous payez pour générer un lead</span>
+            </label>
+            <div class="toggle">
+              <button class="tog-btn active" data-f="cpl" data-m="benchmark" onclick="setMode('cpl','benchmark')">Benchmark secteur</button>
+              <button class="tog-btn"        data-f="cpl" data-m="user"      onclick="setMode('cpl','user')">Ma valeur</button>
+            </div>
+            <div class="bm-display" id="cpl-bm">
+              <span class="bm-value" id="cpl-bm-val">150 €</span>
+              <span class="bm-tag">benchmark secteur</span>
+            </div>
+            <div class="input-wrap" id="cpl-inp" style="display:none;">
+              <input type="number" id="cpl" placeholder="Ex : 150" min="0">
+              <span class="unit">€</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>
+              Taux de conversion lead → client
+              <span class="label-sub">Sur 100 leads, combien deviennent des clients</span>
+            </label>
+            <div class="toggle">
+              <button class="tog-btn active" data-f="conv" data-m="benchmark" onclick="setMode('conv','benchmark')">Benchmark secteur</button>
+              <button class="tog-btn"        data-f="conv" data-m="user"      onclick="setMode('conv','user')">Ma valeur</button>
+            </div>
+            <div class="bm-display" id="conv-bm">
+              <span class="bm-value" id="conv-bm-val">4 %</span>
+              <span class="bm-tag">benchmark secteur</span>
+            </div>
+            <div class="input-wrap" id="conv-inp" style="display:none;">
+              <input type="number" id="convRate" placeholder="Ex : 5" min="0" max="100" step="0.5">
+              <span class="unit">%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn-back" onclick="goToStep(1,'backward')">← Retour</button>
+          <button class="btn-next" onclick="goToStep(3,'forward')">Suivant →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-panel" id="step-3">
+        <div class="card">
+          <div class="card-title">Étape 3 - Votre stratégie</div>
+
+          <div class="field">
+            <label>
+              Stratégie d'acquisition
+              <span class="label-sub">Quel niveau de risque sur votre coût d'acquisition ?</span>
+            </label>
+            <div class="seg-ctrl">
+              <button class="seg"        data-value="5">Prudent<span   class="seg-sub">ACV ÷ 5</span></button>
+              <button class="seg active" data-value="3">Standard<span  class="seg-sub">ACV ÷ 3</span></button>
+              <button class="seg"        data-value="2">Agressif<span  class="seg-sub">ACV ÷ 2</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button class="btn-back" onclick="goToStep(2,'backward')">← Retour</button>
+          <button class="btn-calc-step" onclick="calculate()">Lancer le diagnostic →</button>
+        </div>
+      </div>
+
+    </div><!-- /steps-wrap -->
+  </div><!-- /form-area -->
+
+  <!-- COMPACT SUMMARY (shown after calculation) -->
+  <div class="summary-bar" id="summary-bar">
+    <span class="summary-text" id="summary-text"></span>
+    <button class="btn-modify" onclick="reopenForm()">Modifier</button>
+  </div>
+
+  <!-- RESULTS SECTION -->
+  <div id="results-section" style="display:none;">
+
+    <!-- Loading -->
+    <div class="r-loading" id="r-loading">
+      <div class="spinner"></div>
+      <div class="loading-text">Analyse en cours...</div>
+    </div>
+
+    <!-- Results content -->
+    <div class="r-content" id="r-content">
+      <div class="sec-label">Résultats</div>
+
+      <!-- 2 top metrics -->
+      <div class="metrics">
+        <div class="metric">
+          <div class="m-label">Budget minimum estimé</div>
+          <div class="m-val" id="res-bmin">-</div>
+        </div>
+        <div class="metric">
+          <div class="m-label">Clients estimés / mois</div>
+          <div class="m-val" id="res-clients">-</div>
+        </div>
+      </div>
+
+      <!-- CAC comparison -->
+      <div class="cac-block">
+        <div class="cac-title">Comparaison CAC</div>
+        <div class="cac-row">
+          <div class="cac-card projected" id="cac-proj-card">
+            <div class="cac-type">CAC projeté</div>
+            <div class="cac-desc">Ce que vous payez pour acquérir un client</div>
+            <div class="cac-val" id="res-cac-proj">-</div>
+          </div>
+          <div class="cac-vs">vs</div>
+          <div class="cac-card">
+            <div class="cac-type">CAC cible</div>
+            <div class="cac-desc">Votre plafond selon l'ACV et la stratégie</div>
+            <div class="cac-val" id="res-cac-target">-</div>
+          </div>
+        </div>
+        <div id="bar-section" style="display:none;">
+          <div class="bar-track"><div class="bar-fill" id="bar-fill"></div></div>
+          <div class="bar-label" id="bar-label"></div>
+        </div>
+      </div>
+
+      <!-- Verdict -->
+      <div id="verdict" class="verdict green">
+        <div class="v-badge" id="v-badge">-</div>
+        <div class="v-title" id="v-title">-</div>
+        <div class="v-text"  id="v-text">-</div>
+      </div>
+
+      <!-- Budget warning (conditional) -->
+      <div id="warning" class="warning">
+        <div class="w-head"><span class="w-dot"></span>Budget insuffisant</div>
+        <div class="w-text" id="w-text"></div>
+      </div>
+
+      <!-- Disclaimer + sources -->
+      <div class="disclaimer">Résultats basés sur des estimations sectorielles</div>
+      <div class="sources">Sources : AdLabz 2025, SaaS Capital 2025, HockeyStack, FirstPageSage</div>
+
+      <!-- Share button -->
+      <div class="share-block">
+        <button class="btn-share" onclick="shareUrl()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          Copier le lien de ce diagnostic
+        </button>
+        <span class="share-confirm" id="share-confirm">Lien copié !</span>
+      </div>
+
+      <!-- CTA card -->
+      <div class="cta-card">
+        <div class="cta-eyebrow">Aller plus loin</div>
+        <div class="cta-txt">
+          <strong>Ce diagnostic vous montre les chiffres. Je peux vous montrer d'où vient le problème.</strong><br><br>
+          Tracking, landing pages, structure de campagne, CRM, sur les comptes que j'audite, le problème est rarement là où on le cherche.
+        </div>
+        <!-- Save your photo as paul-hesry.jpg next to index.html -->
+        <div class="cta-author">
+          <img src="./paul-hesry.jpg" alt="Paul Hesry" class="author-avatar" onerror="this.style.display='none'">
+          <div>
+            <div class="author-name">Paul Hesry</div>
+            <div class="author-role">Expert Google Ads B2B</div>
+          </div>
+        </div>
+        <div class="cta-btns">
+          <a href="https://cal.com/phy-consulting/decouverte-30min" class="btn-cta btn-primary" target="_blank" rel="noopener">
+            Réserver votre appel stratégique (gratuit) →
+          </a>
+          <a href="https://paul-hesry.notion.site/30-min-Google-Ads-Audit-Strat-gique-2b018a67719080df89f1f61e6936c44c?source=copy_link" class="btn-cta btn-secondary" target="_blank" rel="noopener">
+            Faire l'auto-diagnostic seul - 30min →
+          </a>
+        </div>
+      </div>
+    </div><!-- /r-content -->
+
+  </div><!-- /results-section -->
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-name">Paul Hesry</span>
+      <span class="footer-sep">-</span>
+      <span>Expert Google Ads</span>
+      <span class="footer-sep">-</span>
+      <span>SaaS &amp; LeadGen B2B</span>
+      <a href="https://www.linkedin.com/in/paulhesry/" class="footer-linkedin" target="_blank" rel="noopener">LinkedIn →</a>
+    </div>
+  </footer>
+
+</div><!-- /wrap -->
+
+<script>
+  // Sector benchmarks data
+  var SECTORS = {
+    '':             { acv: 20000, cpl: 150, conv: 4 },
+    'saas-b2b':     { acv: 25000, cpl: 150, conv: 4 },
+    'b2b-services': { acv: 20000, cpl: 115, conv: 6 },
+    'fintech':      { acv: 50000, cpl: 350, conv: 3 },
+    'tech-software':{ acv: 20000, cpl: 140, conv: 4 },
+    'autre-b2b':    { acv: 20000, cpl: 150, conv: 4 }
+  };
+
+  // Labels for the compact summary bar
+  var SECTOR_LABELS = {
+    '': 'B2B', 'saas-b2b': 'SaaS B2B', 'b2b-services': 'B2B Services',
+    'fintech': 'Fintech', 'tech-software': 'Tech/Software', 'autre-b2b': 'Autre B2B'
+  };
+
+  var RATIO_LABELS = { 2: 'Agressif', 3: 'Standard', 5: 'Prudent' };
+
+  // Field modes: benchmark or user input
+  var modes = { acv: 'benchmark', cpl: 'benchmark', conv: 'benchmark' };
+
+  function setMode(field, mode) {
+    modes[field] = mode;
+    document.querySelectorAll('[data-f="' + field + '"]').forEach(function(b) {
+      b.classList.toggle('active', b.dataset.m === mode);
+    });
+    var bmEl  = document.getElementById(field + '-bm');
+    var inpEl = document.getElementById(field + '-inp');
+    if (mode === 'benchmark') {
+      bmEl.style.display  = 'flex';
+      inpEl.style.display = 'none';
+    } else {
+      bmEl.style.display  = 'none';
+      inpEl.style.display = 'flex';
+      // No pre-fill: show empty input with placeholder only
+    }
+  }
+
+  // Budget mode
+  var budgetMode = 'defined';
+
+  function setBudgetMode(mode) {
+    budgetMode = mode;
+    document.querySelectorAll('[data-f="budget"]').forEach(function(b) {
+      b.classList.toggle('active', b.dataset.m === mode);
+    });
+    var block = document.getElementById('budget-block');
+    var hint  = document.getElementById('budget-hint');
+    if (mode === 'estimate') {
+      block.classList.add('dimmed');
+      hint.style.display = 'block';
+    } else {
+      block.classList.remove('dimmed');
+      hint.style.display = 'none';
+    }
+  }
+
+  // Ratio selector
+  var ratio = 3;
+
+  document.querySelectorAll('.seg').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.seg').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      ratio = parseInt(btn.dataset.value);
+    });
+  });
+
+  // Sector helpers
+  function getSectorData() {
+    var s = document.getElementById('sector').value;
+    return SECTORS[s] || SECTORS[''];
+  }
+
+  function onSectorChange() {
+    var d = getSectorData();
+    document.getElementById('acv-bm-val').textContent  = fmt(d.acv) + ' €';
+    document.getElementById('cpl-bm-val').textContent  = fmt(d.cpl) + ' €';
+    document.getElementById('conv-bm-val').textContent = d.conv + ' %';
+  }
+
+  function getVal(field) {
+    if (modes[field] === 'benchmark') {
+      var d = getSectorData();
+      return (field === 'acv') ? d.acv : (field === 'cpl') ? d.cpl : d.conv;
+    } else {
+      var id = (field === 'conv') ? 'convRate' : field;
+      return parseFloat(document.getElementById(id).value) || 0;
+    }
+  }
+
+  function fmt(n, d) {
+    d = d || 0;
+    return n.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+
+  // Step navigation with slide animation
+  var currentStep = 1;
+
+  function goToStep(n, direction) {
+    var oldPanel = document.getElementById('step-' + currentStep);
+    var newPanel = document.getElementById('step-' + n);
+
+    oldPanel.classList.remove('active');
+    oldPanel.style.display = 'none';
+
+    newPanel.style.display = 'block';
+    newPanel.classList.remove('anim-right', 'anim-left');
+    void newPanel.offsetWidth; // force reflow to restart animation
+    newPanel.classList.add('active', direction === 'forward' ? 'anim-right' : 'anim-left');
+
+    currentStep = n;
+    updateProgressBar();
+  }
+
+  function updateProgressBar() {
+    for (var i = 1; i <= 3; i++) {
+      var state = i < currentStep ? 'done' : i === currentStep ? 'active' : 'future';
+      document.getElementById('dot-' + i).className = 'step-dot ' + state;
+      document.getElementById('lbl-' + i).className = 'step-label ' + state;
+    }
+    for (var j = 1; j <= 2; j++) {
+      document.getElementById('conn-' + j).className = 'step-conn' + (j < currentStep ? ' done' : '');
+    }
+  }
+
+  // Build compact summary text
+  function buildSummary(acv, cpl, conv, budget, budgetMin) {
+    var sKey   = document.getElementById('sector').value;
+    var sector = SECTOR_LABELS[sKey] || 'B2B';
+    var ratioLabel = RATIO_LABELS[ratio] + ' (ACV÷' + ratio + ')';
+    var budgetLabel = budgetMode === 'estimate'
+      ? 'Budget estimé ' + fmt(budgetMin) + '€/mois'
+      : 'Budget ' + fmt(budget) + '€/mois';
+    var acvLabel  = modes.acv  === 'benchmark' ? 'ACV '  + fmt(acv)  + '€ (bench)' : 'ACV '  + fmt(acv)  + '€';
+    var cplLabel  = modes.cpl  === 'benchmark' ? 'CPL '  + fmt(cpl)  + '€ (bench)' : 'CPL '  + fmt(cpl)  + '€';
+    var convLabel = modes.conv === 'benchmark' ? 'Conv. ' + conv + '% (bench)'    : 'Conv. ' + conv + '%';
+    return sector + ' · ' + acvLabel + ' · ' + budgetLabel + ' · ' + cplLabel + ' · ' + convLabel + ' · ' + ratioLabel;
+  }
+
+  // Reopen form from summary
+  function reopenForm() {
+    document.getElementById('form-area').style.display      = 'block';
+    document.getElementById('summary-bar').style.display    = 'none';
+    document.getElementById('results-section').style.display = 'none';
+    // Reset to step 1
+    var cur = document.getElementById('step-' + currentStep);
+    cur.classList.remove('active');
+    cur.style.display = 'none';
+    currentStep = 1;
+    var s1 = document.getElementById('step-1');
+    s1.style.display = 'block';
+    s1.classList.add('active');
+    updateProgressBar();
+  }
+
+  // Main calculate
+  function calculate() {
+    var acv  = getVal('acv');
+    var cpl  = getVal('cpl');
+    var conv = getVal('conv');
+
+    if (modes.acv  === 'user' && !acv)  { alert('Merci d\'entrer votre ACV.');               return; }
+    if (modes.cpl  === 'user' && !cpl)  { alert('Merci d\'entrer votre CPL.');               return; }
+    if (modes.conv === 'user' && !conv) { alert('Merci d\'entrer votre taux de conversion.'); return; }
+
+    var budgetMin = Math.max(15 * cpl * 1.3, 2500); // floor at 2 500€
+    var budget;
+
+    if (budgetMode === 'estimate') {
+      budget = budgetMin;
+    } else {
+      budget = parseFloat(document.getElementById('budget').value);
+      if (!budget) { alert('Merci d\'entrer votre budget, ou sélectionnez "Je n\'ai pas encore de budget".'); return; }
+    }
+
+    // Show compact summary, hide wizard
+    document.getElementById('summary-text').textContent     = buildSummary(acv, cpl, conv, budget, budgetMin);
+    document.getElementById('form-area').style.display      = 'none';
+    document.getElementById('summary-bar').style.display    = 'flex';
+
+    // Show results section with loading state
+    var rSection = document.getElementById('results-section');
+    rSection.style.display = 'block';
+    document.getElementById('r-loading').style.display = 'flex';
+    document.getElementById('r-content').style.display = 'none';
+
+    // Scroll to top of results on mobile
+    if (window.innerWidth < 800) {
+      setTimeout(function() {
+        document.getElementById('summary-bar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 50);
+    }
+
+    // Compute results after 1.4s loading animation
+    setTimeout(function() {
+      compute(acv, cpl, conv, budget, budgetMin);
+      document.getElementById('r-loading').style.display = 'none';
+      var content = document.getElementById('r-content');
+      content.style.display = 'block';
+      content.classList.add('visible');
+    }, 1400);
+  }
+
+  // Compute all metrics and populate the results section
+  function compute(acv, cpl, conv, budget, budgetMin) {
+    var cacProj   = cpl / (conv / 100);
+    var cacTarget = acv / ratio;
+    var clients   = budget / cacProj;
+    var r         = cacProj / cacTarget;
+
+    var ecartPct         = Math.round(Math.abs(r - 1) * 100);
+    var surpayeParClient = Math.round(cacProj - cacTarget);
+    var perteAnnuelle    = Math.round((cacProj - cacTarget) * clients * 12);
+    var perteParEuro     = (r - 1).toFixed(2);
+
+    // Fill metrics
+    document.getElementById('res-bmin').innerHTML    = fmt(budgetMin)  + '<span class="m-unit">€</span>';
+    document.getElementById('res-clients').innerHTML = fmt(clients, 1) + '<span class="m-unit">/mois</span>';
+    document.getElementById('res-cac-proj').innerHTML   = fmt(cacProj)   + '<span class="cac-unit">€</span>';
+    document.getElementById('res-cac-target').innerHTML = fmt(cacTarget) + '<span class="cac-unit">€</span>';
+
+    // Color the projected CAC card border
+    var projCard = document.getElementById('cac-proj-card');
+    projCard.className = 'cac-card projected';
+    projCard.classList.add(r < 1 ? 'good' : r <= 2 ? 'warn' : 'danger');
+
+    // Comparison bar
+    var fill  = document.getElementById('bar-fill');
+    var label = document.getElementById('bar-label');
+    var color = r < 1 ? 'var(--green)' : r <= 2 ? 'var(--orange)' : 'var(--red)';
+    fill.style.width      = Math.min(r * 50, 100) + '%';
+    fill.style.background = color;
+    label.style.color     = color;
+    label.textContent     = r < 1 ? '-' + ecartPct + '% vs cible' : '+' + ecartPct + '% vs cible';
+    document.getElementById('bar-section').style.display = 'block';
+
+    // Verdict
+    var vEl    = document.getElementById('verdict');
+    var vBadge = document.getElementById('v-badge');
+    var vTitle = document.getElementById('v-title');
+    var vText  = document.getElementById('v-text');
+    vEl.className = 'verdict';
+
+    if (r < 1) {
+      vEl.classList.add('green');
+      vBadge.textContent = 'RENTABLE';
+      vTitle.textContent = 'Vos chiffres sont sains';
+      vText.textContent  = 'Votre CAC projeté (' + fmt(cacProj) + '€) est ' + ecartPct + '% inférieur à votre cible. Sur le papier, votre investissement Google Ads est cohérent avec votre modèle. La vraie question maintenant : est-ce que votre tracking, vos landing pages et votre process commercial sont à la hauteur pour scaler sans que ces métriques se dégradent ? C\'est là que la plupart des comptes B2B dérapent.';
+    } else if (r <= 2) {
+      vEl.classList.add('orange');
+      vBadge.textContent = 'OPTIMISABLE';
+      vTitle.textContent = 'Rentabilité sous tension';
+      vText.textContent  = 'Votre CAC projeté (' + fmt(cacProj) + '€) dépasse votre cible de ' + ecartPct + '%. Chaque client acquis vous coûte ' + fmt(surpayeParClient) + '€ de trop. Les causes les plus fréquentes : tracking incomplet, landing pages désalignées avec l\'intention de recherche, ou un process commercial trop lent. Ce sont des leviers actionnables en 30 à 90 jours.';
+    } else {
+      vEl.classList.add('red');
+      vBadge.textContent = 'ATTENTION';
+      vTitle.textContent = 'Chaque euro investi en perd ' + perteParEuro + '€';
+      vText.textContent  = 'Votre CAC projeté (' + fmt(cacProj) + '€) est ' + r.toFixed(2) + '× supérieur à votre cible. Sur 12 mois à ce rythme, c\'est ' + fmt(perteAnnuelle) + '€ de budget sans retour. Avant d\'augmenter le budget ou de changer de prestataire, les fondations doivent être revues : tracking, structure de campagne, landing pages et alignement commercial. Plus de budget = plus de pertes.';
+    }
+
+    // Budget warning (only when user entered a budget below minimum)
+    var wEl = document.getElementById('warning');
+    if (budgetMode === 'defined' && budget < budgetMin) {
+      document.getElementById('w-text').textContent =
+        'Budget actuel (' + fmt(budget) + '€) inférieur au minimum recommandé (' +
+        fmt(budgetMin) + '€). En dessous de 15 conversions/mois, l\'algorithme Google Ads ne peut pas apprendre correctement.';
+      wEl.style.display = 'block';
+    } else {
+      wEl.style.display = 'none';
+    }
+  }
+
+  // Copy current URL to clipboard
+  function shareUrl() {
+    navigator.clipboard.writeText(window.location.href).then(function() {
+      var c = document.getElementById('share-confirm');
+      c.style.opacity = '1';
+      setTimeout(function() { c.style.opacity = '0'; }, 2000);
+    });
+  }
+
+  // Init: set default benchmark displays
+  (function init() {
+    var d = getSectorData();
+    document.getElementById('acv-bm-val').textContent  = fmt(d.acv) + ' €';
+    document.getElementById('cpl-bm-val').textContent  = fmt(d.cpl) + ' €';
+    document.getElementById('conv-bm-val').textContent = d.conv + ' %';
+  })();
+</script>
+
+</body>
+</html>
